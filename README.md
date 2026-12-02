@@ -1,11 +1,29 @@
 # URLMatcher for Microsoft Copilot
 
-Review titles, headings and thin-page findings in a crawl. Find relevant links to underlinked pages, review 404s and investigate clicks and average keyword positions in Google Search Console. For a migration, compare the affected URLs and before-and-after evidence. Each person signs in to their own URLMatcher account. Crawl questions use a completed crawl. Search performance requires a connected Search Console property. Migration questions use a saved migration check.
+Audit technical SEO, check page titles and headings, find broken links and internal link opportunities, analyze Google Search Console performance, and review redirects and site migrations.
 
-## Connect a Copilot Studio agent
+**Copilot status: awaiting a live tenant test.** The Microsoft 365 package builds locally. End-user sign-in and a project lookup in Copilot Studio have not yet been verified. URLMatcher is not listed in the public Microsoft catalog.
+
+[Setup for Microsoft Copilot](#setup) · [URLMatcher guide](https://urlmatcher.com/features/microsoft-copilot)
+
+## Questions to try
+
+| Task | Prompt |
+| --- | --- |
+| Review on-page issues | Which pages have a missing title or H1 in my latest crawl? Show their URLs. |
+| Fix broken links | Which URLs returned a 404, and which pages link to them? |
+| Improve internal links | Find a page with few inlinks and show a relevant source passage where I could add a link. |
+| Investigate search performance | Compare this page’s clicks, impressions and average position over the last two complete months. |
+| Check a migration | Show the affected URLs and redirect findings from my saved migration check. |
+
+Crawl questions use a completed URLMatcher crawl. For search performance, connect the site's Google Search Console property in URLMatcher. A new crawl or link analysis may use your account allowances.
+
+## Setup
+
+### Connect a Copilot Studio agent
 
 1. In the agent, open **Tools → Add a tool → New tool → Model Context Protocol**.
-2. Set the name to **URLMatcher** and the URL to `https://api.urlmatcher.com/functions/v1/mcp`. Use the description “Audit technical issues, find link and redirect opportunities, analyze Google Search Console performance and review migrations in the user's projects.”
+2. Set the name to **URLMatcher** and the URL to `https://api.urlmatcher.com/functions/v1/mcp`. Use the description “Audit technical SEO, check page titles and headings, find broken links and internal link opportunities, analyze Google Search Console performance, and review redirects and site migrations.”
 3. Select **OAuth 2.0 → Dynamic discovery**. Create a connection with **end-user credentials** and complete URLMatcher consent. Verify the signed-in account in the test pane. The remote server advertises its tools at runtime, including operations that can start work or change saved decisions.
 4. Ask “Which projects do I own?” and then “Which pages returned a 404 in my latest completed crawl?” Check the project and run dates against the URLMatcher app. If the Microsoft host omits the required PKCE challenge, use the Microsoft 365 route below with PKCE enabled.
 
@@ -13,7 +31,7 @@ For environments using Power Apps custom connectors, import [apiDefinition.swagg
 
 [Microsoft's Copilot Studio setup guide](https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent)
 
-## Build a Microsoft 365 package
+### Build a Microsoft 365 package
 
 Register a confidential URLMatcher OAuth client with the redirect URI shown by Teams Developer Portal (Microsoft documents `https://teams.microsoft.com/api/platform/v1.0/oAuthRedirect`). Create its OAuth connection in **Developer Portal → Tools → OAuth client registration**. Enable **PKCE**. Use **openid offline_access** for sign-in and refresh. Obtain the authorization and token URLs from [URLMatcher's OAuth discovery document](https://api.urlmatcher.com/auth/v1/.well-known/oauth-authorization-server) and use the token endpoint for refresh. Store the client secret in the registration. Copy its **registration ID** into this build command, run from the repository root.
 
@@ -25,7 +43,7 @@ Upload `dist/urlmatcher-microsoft.zip` using your organization's supported app u
 
 [Microsoft OAuth registration](https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors) · [Remote MCP package specification](https://learn.microsoft.com/en-us/plugins/configure-plugin-mcp-servers)
 
-## Directory publication
+### Directory publication
 
 Microsoft reviews public submissions through its verified publisher program. To assemble the certification variant, pass `--certification-vault https://YOUR-VAULT.vault.azure.net/` instead of the OAuth registration option. It includes the public instructions and a Key Vault reference. Supply the publisher registration and test account through Microsoft's private process.
 
@@ -35,4 +53,4 @@ Before distribution, test sign-in, token refresh, one owned project, and denial 
 
 [Microsoft certification requirements](https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-certification) · [URLMatcher support](https://urlmatcher.com/contact)
 
-[Microsoft Copilot setup and examples](https://urlmatcher.com/features/microsoft-copilot) · [URLMatcher](https://urlmatcher.com/) · [Open your projects](https://app.urlmatcher.com) · [Support](https://urlmatcher.com/contact) · [Privacy](https://urlmatcher.com/privacy) · [Terms](https://urlmatcher.com/terms)
+[URLMatcher](https://urlmatcher.com/) · [Open your projects](https://app.urlmatcher.com) · [Support](https://urlmatcher.com/contact) · [Privacy](https://urlmatcher.com/privacy) · [Terms](https://urlmatcher.com/terms)

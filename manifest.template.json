@@ -14,8 +14,8 @@
     "full": "URLMatcher for technical SEO and search performance"
   },
   "description": {
-    "short": "Audit a site, improve internal links and track search performance.",
-    "full": "Inspect crawl findings, including thin pages and missing titles, find relevant internal links and replacements for broken URLs, and compare clicks, impressions and average positions from Google Search Console. Review redirect mappings and technical findings during a migration."
+    "short": "Audit technical SEO, internal links, search performance and site migrations.",
+    "full": "Audit technical SEO, check page titles and headings, find broken links and internal link opportunities, analyze Google Search Console performance, and review redirects and site migrations."
   },
   "icons": {
     "color": "color.png",
@@ -26,7 +26,7 @@
     {
       "id": "urlmatcher",
       "displayName": "URLMatcher",
-      "description": "Inspect projects and crawl findings, find link and redirect opportunities, compare query performance and review migration findings.",
+      "description": "Audit technical SEO, check page titles and headings, find broken links and internal link opportunities, analyze Google Search Console performance, and review redirects and site migrations.",
       "toolSource": {
         "remoteMcpServer": {
           "mcpServerUrl": "https://api.urlmatcher.com/functions/v1/mcp",
