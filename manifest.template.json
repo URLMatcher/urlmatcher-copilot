@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.1.0",
+  "id": "a8af2c75-9da2-48ff-922d-7c1efa419152",
+  "developer": {
+    "name": "URLMatcher",
+    "websiteUrl": "https://urlmatcher.com",
+    "privacyUrl": "https://urlmatcher.com/privacy",
+    "termsOfUseUrl": "https://urlmatcher.com/terms"
+  },
+  "name": {
+    "short": "URLMatcher",
+    "full": "URLMatcher for technical SEO and search performance"
+  },
+  "description": {
+    "short": "Audit a site, improve internal links and track search performance.",
+    "full": "Inspect crawl findings, including thin pages and missing titles, find relevant internal links and replacements for broken URLs, and compare clicks, impressions and average positions from Google Search Console. Review redirect mappings and technical findings during a migration."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#FFFFFF",
+  "agentConnectors": [
+    {
+      "id": "urlmatcher",
+      "displayName": "URLMatcher",
+      "description": "Inspect projects and crawl findings, find link and redirect opportunities, compare query performance and review migration findings.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://api.urlmatcher.com/functions/v1/mcp",
+          "mcpToolDescription": {
+            "file": "mcptools.json"
+          },
+          "authorization": {
+            "type": "OAuthPluginVault",
+            "referenceId": "${OAUTH_REGISTRATION_ID}"
+          }
+        }
+      }
+    }
+  ]
+}

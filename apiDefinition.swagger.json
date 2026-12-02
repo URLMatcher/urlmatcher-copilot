@@ -1,0 +1,59 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "URLMatcher",
+    "version": "1.1.0",
+    "description": "Connect Copilot Studio to URLMatcher to audit crawl issues, find internal link and redirect opportunities, analyze Search Console rankings and review migrations.",
+    "contact": {
+      "name": "URLMatcher",
+      "url": "https://urlmatcher.com/contact",
+      "email": "info@urlmatcher.com"
+    }
+  },
+  "host": "api.urlmatcher.com",
+  "basePath": "/functions/v1",
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "URLMatcherOAuth": {
+      "type": "oauth2",
+      "flow": "accessCode",
+      "authorizationUrl": "https://afkdcazjwbjaiucsphjb.supabase.co/auth/v1/oauth/authorize",
+      "tokenUrl": "https://afkdcazjwbjaiucsphjb.supabase.co/auth/v1/oauth/token",
+      "scopes": {
+        "openid": "Sign in with URLMatcher",
+        "offline_access": "Refresh the signed-in user's connection"
+      }
+    }
+  },
+  "security": [
+    {
+      "URLMatcherOAuth": [
+        "openid",
+        "offline_access"
+      ]
+    }
+  ],
+  "paths": {
+    "/mcp": {
+      "post": {
+        "summary": "Use URLMatcher SEO tools",
+        "description": "Discover and invoke URLMatcher tools through the signed-in user's connection.",
+        "operationId": "InvokeMCP",
+        "x-ms-agentic-protocol": "mcp-streamable-1.0",
+        "responses": {
+          "200": {
+            "description": "MCP response"
+          },
+          "202": {
+            "description": "MCP notification accepted"
+          },
+          "401": {
+            "description": "URLMatcher sign-in required"
+          }
+        }
+      }
+    }
+  }
+}
